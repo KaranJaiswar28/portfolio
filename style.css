@@ -1668,3 +1668,45 @@ footer {
         font-size: 46px;
     }
 }
+
+/* ==========================================================
+   PHONE LAYOUT FIXES
+   Paste at the very END of style.css (it must come last).
+   The two fixes are independent, so you can apply either one.
+========================================================== */
+
+
+.card-stack {
+    display: grid;
+    height: auto;
+}
+
+.info-card {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+}
+
+/* Text of the cards behind never shows through or peeks out */
+.info-card>* {
+    transition: opacity .4s ease .15s;
+}
+
+.info-card:not([data-pos="0"])>* {
+    opacity: 0;
+    transition-delay: 0s;
+}
+
+/* Slightly tighter text on small phones to save height */
+@media (max-width: 500px) {
+
+    .info-card {
+        padding: 22px;
+        font-size: 13.5px;
+        line-height: 1.7;
+    }
+
+    .stack-controls {
+        margin-top: 60px;
+    }
+}
